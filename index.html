@@ -45,6 +45,9 @@ body {
 body::-webkit-scrollbar {
 	display: none;
 }
+*[hidden] {
+	display: none !important;
+}
 
 .underlined {
 	color: #fff;
@@ -518,8 +521,14 @@ dialog {
 	
 		body {
 			position: relative;
+			min-height: 100vh;
+			min-height: 100dvh;
 		}
-
+		#footer {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+		}
 		#main-before, #main-after {
 			background: var(--bg);
 			width: 100vw;
@@ -528,155 +537,156 @@ dialog {
 			height: calc(var(--top-height) + (var(--top-padding) * 2));
 		}
 		#main-after {
-			height: calc(var(--qc-size) + (var(--qc-margin) * 2));
-			position: absolute;
-			bottom: 0;
-			left: 0;
+			min-height: calc(var(--qc-size) + (var(--qc-margin) * 2));
 			z-index: -1;
 		}
 
 		#main {
-			--mu: 1vh;
-			--columns: 1;
-			background: transparent;
 			width: 100vw;
 			height: max-content;
 			display: grid;
-			grid-template-columns: repeat(var(--columns), 1fr);
-			gap: 1px;
-			padding: 1px 0;
+			grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+			gap: calc(1 * var(--u));
+			padding: 0 var(--top-padding);
+			box-sizing: border-box;
 		}
 		#main .subject {
+			--mu: var(--u);
 			width: 100%;
-			aspect-ratio: 1/1;
-			background: var(--bg);
-			position: relative;
+			background: var(--glass-bg);
+			border: calc(.2 * var(--u)) solid var(--glass-border);
+			border-radius: calc(2 * var(--u));
 			transition: .2s;
-			z-index: 1;
+			text-decoration: none;
+			padding: calc(2 * var(--u)) calc(1.8 * var(--u));
+			box-sizing: border-box;
+			display: grid;
+			grid-template-columns: 2fr 20fr;
+			gap: 0 calc(1.5 * var(--u));
+			position: relative;
+		}
+		#main .subject:hover {
+			background: var(--glass-bg-hover);
+			transform: scale(1.02);
 		}
 		#main .subject svg {
+			grid-column: 1/1;
+			width: calc(2.7 * var(--mu));
 			position: absolute;
-			width: 25%;
-			height: 25%;
-			top: 40%;
+			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
 			stroke: #eee;
 			fill: #eee;
 		}
-		#main .subject h1 {
-			width: 70%;
-			position: absolute;
-			top: 75%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-			line-height: calc(3 * var(--mu));
-			font-size: calc(3 * var(--mu));
-			margin: 0;
-			text-align: center;
-			color: #eee;
-			font-family: Arial;
-			font-weight: 500;
-		}
-		#main .subject h1::selection {
-			background: #ffffff55;
+		#main .subject div {
+			grid-column: 2/2;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
 		}
 		#main .subject h2, #main .subject h3 {
-			position: absolute;
-			line-height: calc(2.2 * var(--mu));
-			font-size: calc(2.2 * var(--mu));
-			margin: 0;
-			text-align: center;
-			color: #eee;
 			font-family: Arial;
+			color: #fff;
 			font-weight: 500;
-		}
-		#main .subject h2::selection, #main .subject h3::selection {
-			background: #ffffff55;
+			text-decoration: none;
+			width: 100%;
+			margin: 0;
 		}
 		#main .subject h2 {
-			top: calc(1 * var(--mu));
-			right: calc(1 * var(--mu));
+			font-size: calc(2.5 * var(--mu));
 		}
 		#main .subject h3 {
-			text-decoration: underline;
-			bottom: calc(1 * var(--mu));
-			left: calc(1 * var(--mu));
+			font-size: calc(1.5 * var(--mu));
 		}
-		#main a.subject:hover {
-			background: #202021;
+
+		#select-modal {
+			max-width: 100%;
+			max-height: 100%;
+			border: none;
+			padding: none;
+			margin: none;
+			box-sizing: border-box;
 		}
-		#main div.subject.c2, #main div.subject.c4, #main div.subject.c6 {
-			display: none;
-		}
-		#cursor {
-			position: fixed;
-			width: calc(70 * var(--u));
-			height: calc(70 * var(--u));
+		#select-menu {
+			position: absolute;
+			top: 50%;
+			left: 50%;
 			transform: translate(-50%, -50%);
-			pointer-events: none;
-			z-index: -5;
-			background: #000;
-			background: radial-gradient(ellipse at center, #fff, #ffffff00 70%);
+			width: 50vh;
+			max-height: 82vh;
+			border: calc(.3 * var(--u)) solid var(--glass-border);
+			border-radius: calc(2 * var(--u));
+			background: var(--bg);
 		}
-		@media only screen and (max-aspect-ratio: 0.9/1) {
-			#main {
-				background: linear-gradient(to right, var(--bg), #fff, var(--bg));
-				padding: 0;
-			}
+		#select-menu h2 {
+			width: 100%;
+			box-sizing: border-box;
+			font-size: calc(4.2 * var(--u));
+			text-align: center;
+			margin: 0;
+			padding: calc(1.2 * var(--u)) calc(.8 * var(--u));
+			background: var(--glass-bg);
+			border: none;
+			border-bottom: calc(.3 * var(--u)) solid var(--glass-border);
+			border-radius: calc(1.7 * var(--u)) calc(1.7 * var(--u)) 0 0;
+			font-weight: 500;
+			transition: .2s;
+			font-family: Arial;
+			color: #fff;
+		}
+		#select {
+			width: 100%;
+			height: min-content;
+			background: var(--glass-bg);
+			border-radius: 0 0 calc(1.7 * var(--u)) calc(1.7 * var(--u));
+			padding: calc(.5 * var(--u));
+			padding-bottom: 0;
+			padding-right: 0;
+			box-sizing: border-box;
+		}
+		#select button {
+			width: max-content;
+			margin-right: calc(.5 * var(--u));
+			margin-bottom: calc(.5 * var(--u));
+			padding: calc(.3 * var(--u)) calc(.6 * var(--u)) calc(.2 * var(--u))  calc(.6 * var(--u));
+			font-family: Arial;
+			font-size: calc(2 * var(--u));
+			border: none;
+			transition: .2s;
+			border-radius: calc(.5 * var(--u));
+			user-select: none;
+		}
+		#select button[data-value="0"] {
+			background: var(--glass-bg);
+			color: #fff;
+		}
+		#select button[data-value="0"]:hover {
+			background: var(--glass-bg-hover);
+		}
+		#select button[data-value="1"] {
+			background: #fff;
+			color: #000;
+		}
+		#select button:hover {
+			transform: scale(1.02);
+		}
+		#select button:active {
+			transform: scale(0.95) !important;
+		}
+		#select button:focus {
+			outline: none;
+		}
+		@media only screen and (max-width: 840px) {
 			#main .subject {
-				height: calc(18 * var(--mu));
-				aspect-ratio: initial;
+				--mu: 2vw;
 			}
-			#main .subject svg {
-				width: calc(9 * var(--mu));
-				height: calc(9 * var(--mu));
-				top: calc(4.5 * var(--mu));
-				left: calc(4 * var(--mu));
-				transform: none;
-			}
-			#main .subject h1 {
-				width: calc(100% - (20 * var(--mu)));
-				top: 50%;
-				left: calc(13 * var(--mu));
-				transform: translate(0, -50%);
-			}
-			#main .subject h3 {
-				left: auto;
-				right: calc(1 * var(--mu));
-			}
-			#cursor {
-				display: none;
-			}
-		}
-		@media only screen and (min-aspect-ratio: 0.9/1) {
-			#main {
-				--columns: 2;
-			}
-			#main div.subject.c2 {
-				display: initial;
-			}
-		}
-		@media only screen and (min-aspect-ratio: 1.1/1) {
-			#main {
-				--columns: 4;
-			}
-			#main div.subject.c2 {
-				display: none;
-			}
-			#main div.subject.c4 {
-				display: initial;
-			}
-		}
-		@media only screen and (min-aspect-ratio: 1.7/1) {
-			#main {
-				--columns: 6;
-			}
-			#main div.subject.c4 {
-				display: none;
-			}
-			#main div.subject.c6 {
-				display: initial;
+			#select-menu {
+				width: 80vw;
+				--u: 2vw;
 			}
 		}
 		
@@ -729,38 +739,23 @@ dialog {
 	<div id="top-results" hidden></div>
 </header>
 
-	<div id="cursor"></div>
-
 	<div id="main-before"></div>
 	<div id="main">
-<a class="subject" href="/nsaa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M288 0L160 0 128 0C110.3 0 96 14.3 96 32s14.3 32 32 32l0 132.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512l309.2 0c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5L320 64c17.7 0 32-14.3 32-32s-14.3-32-32-32L288 0zM192 196.8L192 64l64 0 0 132.8c0 23.7 6.6 46.9 19 67.1L309.5 320l-171 0L173 263.9c12.4-20.2 19-43.4 19-67.1z"/></svg><h1>NSAA (ESAT)</h1><h2 id="nsaa"></h2></a>
-<a class="subject" href="/tmua"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zM96 64l192 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32L96 160c-17.7 0-32-14.3-32-32l0-32c0-17.7 14.3-32 32-32zm32 160a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM96 352a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM64 416c0-17.7 14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0c-17.7 0-32-14.3-32-32zM192 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zm64-64a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM288 448a32 32 0 1 1 0-64 32 32 0 1 1 0 64z"/></svg><h1>TMUA</h1><h2 id="tmua"></h2></a>
-<a class="subject" href="/bmat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0l32 0c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64l32 0c123.7 0 224 100.3 224 224l0 32 0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160C100.3 320 0 219.7 0 96z"/></svg><h1>BMAT (TARA)</h1><h2 id="bmat"></h2></a>
-<a class="subject" href="/engaa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z"/></svg><h1>ENGAA (ESAT)</h1><h2 id="engaa"></h2></a>
-<a class="subject" href="/tsa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2c0 0 0 0 0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4c0 0 0 0 0 0c19.8 27.1 39.7 54.4 49.2 86.2l160 0zM192 512c44.2 0 80-35.8 80-80l0-16-160 0 0 16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></svg><h1>TSA (TARA)</h1><h2 id="tsa"></h2></a>
-<div class="subject c2"></div>
-<div class="subject c4"></div>
-<div class="subject c4"></div>
-<div class="subject c4"></div>
-<div class="subject c4"></div>
-<div class="subject c4"></div>
-<div class="subject c4"></div>
-<div class="subject c4"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
-<div class="subject c6"></div>
+<a href="javascript:showSelect();" class="subject"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 128C83.1 128 71.4 135.8 66.4 147.8C61.4 159.8 64.2 173.5 73.4 182.6L256 365.3L256 480C256 488.5 259.4 496.6 265.4 502.6L329.4 566.6C338.6 575.8 352.3 578.5 364.3 573.5C376.3 568.5 384 556.9 384 544L384 365.3L566.6 182.7C575.8 173.5 578.5 159.8 573.5 147.8C568.5 135.8 556.9 128 544 128L96 128z"/></svg><div><h2>Toggle Subjects</h2></div></a>
+<a class="subject" href="/bmat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0l32 0c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64l32 0c123.7 0 224 100.3 224 224l0 32 0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160C100.3 320 0 219.7 0 96z"/></svg><div><h2>BMAT (TARA)</h2><h3 id="bmat"></h3></div></a>
+<a class="subject" href="/engaa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z"/></svg><div><h2>ENGAA (ESAT)</h2><h3 id="engaa"></h3></div></a>
+<a class="subject" href="/nsaa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M288 0L160 0 128 0C110.3 0 96 14.3 96 32s14.3 32 32 32l0 132.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512l309.2 0c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5L320 64c17.7 0 32-14.3 32-32s-14.3-32-32-32L288 0zM192 196.8L192 64l64 0 0 132.8c0 23.7 6.6 46.9 19 67.1L309.5 320l-171 0L173 263.9c12.4-20.2 19-43.4 19-67.1z"/></svg><div><h2>NSAA (ESAT)</h2><h3 id="nsaa"></h3></div></a>
+<a class="subject" href="/tmua"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L64 0zM96 64l192 0c17.7 0 32 14.3 32 32l0 32c0 17.7-14.3 32-32 32L96 160c-17.7 0-32-14.3-32-32l0-32c0-17.7 14.3-32 32-32zm32 160a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM96 352a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM64 416c0-17.7 14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0c-17.7 0-32-14.3-32-32zM192 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zm64-64a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM288 448a32 32 0 1 1 0-64 32 32 0 1 1 0 64z"/></svg><div><h2>TMUA</h2><h3 id="tmua"></h3></div></a>
+<a class="subject" href="/tsa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2c0 0 0 0 0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4c0 0 0 0 0 0c19.8 27.1 39.7 54.4 49.2 86.2l160 0zM192 512c44.2 0 80-35.8 80-80l0-16-160 0 0 16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></svg><div><h2>TSA (TARA)</h2><h3 id="tsa"></h3></div></a>
 	</div>
 	<div id="main-after"></div>
+
+	<dialog id="select-modal">
+		<div id="select-menu">
+			<h2>Select Subjects</h2>
+			<div id="select"></div>
+		</div>
+	</dialog>
 
 <footer id="footer">
 	<a id="contact" aria-label="Contact Form" href="https://contact.qwk.zone/Papers" target="_blank">Contact</a>
@@ -795,28 +790,60 @@ dialog {
 	<script>
 		const exams = [["nsaa", "12 Oct, 2026"], ["tmua", "12 Oct, 2026"], ["bmat", "12 Oct, 2026"], ["engaa", "12 Oct, 2026"], ["tsa", "12 Oct, 2026"]];
 
-		var current = new Date().getTime();
-	
+		const current = new Date();
+		current.setHours(0, 0, 0, 0);
 		exams.forEach(exam => {
-			var time = new Date(`${exam[1]} 00:00:00`).getTime() - current;
-			let days = Math.ceil(time / (1000 * 60 * 60 * 24));
-	
-			if (time >= 0) {
-				if (days == 1) {
-					document.getElementById(exam[0]).innerHTML = `${days} day`;
-				} else {
-					document.getElementById(exam[0]).innerHTML = `${days} days`;
-				}
-			} else if (days == 0) {
-				document.getElementById(exam[0]).innerHTML = `Today`;
+			const target = new Date(`${exam[1]} 00:00:00`);
+			target.setHours(0, 0, 0, 0);
+			const days = Math.ceil((target - current) / (1000 * 60 * 60 * 24));
+
+			let datestr;
+			if (days < 0) datestr = '';
+			else if (days === 0) datestr = 'Today';
+			else if (days === 1) datestr = 'Tomorrow';
+			else if (days < 7) datestr = target.toLocaleDateString('en-GB', { weekday: 'long' });
+			else datestr = target.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' });
+
+			const ele = document.getElementById(exam[0]);
+			ele.innerHTML = [datestr, ele.innerHTML].filter(i=>i).join(' &nbsp;&bullet;&nbsp; ');
+		});
+
+		const selectModal = document.getElementById('select-modal');
+		selectModal.addEventListener('click', e => {
+			if (e.target === selectModal) {
+				selectModal.close();
+				updateSelect();
 			}
 		});
 
-		let cursor = document.getElementById("cursor");
-		document.addEventListener("pointermove", (event) => {
-			cursor.style.left = event.clientX + "px";
-			cursor.style.top = event.clientY + "px";
-		});
+		let subsel = JSON.parse(localStorage.getItem('subject-selection')) || [];
+		function saveSel() {
+			localStorage.setItem('subject-selection', JSON.stringify(subsel));
+		}
+
+		const selectOptions = document.getElementById('select');
+		const subjectCards = Array.from(document.querySelectorAll('#main a.subject')).slice(1);
+		function updateSelect() {
+			selectOptions.innerHTML = '';
+			subjectCards.forEach(ele => {
+				const sub = document.createElement('button');
+				sub.textContent = ele.querySelector('h2').textContent;
+				const eid = ele.querySelector('h3').id;
+				sub.dataset.id = eid;
+				sub.dataset.value = subsel.includes(eid) ? 1 : 0;
+				ele.hidden = subsel.length > 0 && !subsel.includes(eid);
+				sub.onclick = () => {
+					sub.dataset.value = sub.dataset.value == 1 ? 0 : 1;
+					if (sub.dataset.value == 1) subsel.push(eid);
+					else subsel = subsel.filter(i => i !== eid);
+					saveSel();
+				}
+				selectOptions.appendChild(sub);
+			});
+		}
+
+		updateSelect();
+		function showSelect() { selectModal.showModal(); }
 	</script>
 <script>
 	const topNav = document.getElementById('top');
