@@ -497,7 +497,7 @@ dialog {
 			width: 100vw;
 			height: max-content;
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(470px, 100%), 1fr));
 			gap: calc(1 * var(--u));
 			padding: 0 calc(1.5 * var(--u));
 			box-sizing: border-box;
@@ -734,7 +734,17 @@ dialog {
 </div>
 
 	<script>
-		const exams = [["nsaa", "1 Jan, 1970"], ["tmua", "1 Jan, 1970"], ["bmat", "1 Jan, 1970"], ["engaa", "1 Jan, 1970"], ["tsa", "1 Jan, 1970"]];
+		const exams = [ ["nsaa", "1 Jan, 1970"], ["tmua", "1 Jan, 1970"], ["bmat", "1 Jan, 1970"], ["engaa", "1 Jan, 1970"], ["tsa", "1 Jan, 1970"] ];
+
+		function ordinal(day) {
+			if (day > 3 && day < 21) return `${day}th`;
+			switch (day % 10) {
+				case 1: return `${day}st`;
+				case 2: return `${day}nd`;
+				case 3: return `${day}rd`;
+				default: return `${day}th`;
+			}
+		}
 
 		const current = new Date();
 		current.setHours(0, 0, 0, 0);
@@ -748,7 +758,7 @@ dialog {
 			else if (days === 0) datestr = 'Today';
 			else if (days === 1) datestr = 'Tomorrow';
 			else if (days < 7) datestr = target.toLocaleDateString('en-GB', { weekday: 'long' });
-			else datestr = target.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' });
+			else datestr = ordinal(target.getDate()) + ' ' + target.toLocaleDateString('en-GB', { month: 'short' });
 
 			const ele = document.getElementById(exam[0]);
 			ele.innerHTML = [datestr, ele.innerHTML].filter(i=>i).join(' &nbsp;&bullet;&nbsp; ');
